@@ -108,7 +108,6 @@ $(eval $(call gb_Library_use_externals,vcl,\
 
 $(eval $(call gb_Library_add_exception_objects,vcl,\
     vcl/source/rendercontext/drawmode \
-    vcl/skia/SkiaHelper \
     vcl/source/accessibility/AccessibleBrowseBox \
     vcl/source/accessibility/AccessibleBrowseBoxBase \
     vcl/source/accessibility/AccessibleBrowseBoxCheckBoxCell \
@@ -337,7 +336,6 @@ $(eval $(call gb_Library_add_exception_objects,vcl,\
     vcl/source/gdi/formpdfexport \
     vcl/source/gdi/cvtgrf \
     vcl/source/gdi/embeddedfontsmanager \
-    vcl/source/gdi/embeddedfontsafdko \
     vcl/source/gdi/FileDefinitionWidgetDraw \
     vcl/source/gdi/WidgetDefinitionReader \
     vcl/source/gdi/WidgetDefinition \
@@ -628,6 +626,7 @@ $(eval $(call gb_Library_add_exception_objects,vcl,\
     vcl/jsdialog/jsdialogregister \
     vcl/jsdialog/jsdialogsender \
     vcl/jsdialog/executor \
+    vcl/source/gdi/skia_stub \
 ))
 
 $(eval $(call gb_Library_add_cobjects,vcl,\
@@ -701,6 +700,7 @@ endif
 
 ifeq ($(DISABLE_GUI),TRUE)
 $(eval $(call gb_Library_add_exception_objects,vcl,\
+    vcl/source/gdi/skia_stub \
     vcl/headless/headlessinst \
 ))
 
@@ -709,11 +709,6 @@ else # !DISABLE_GUI
 $(eval $(call gb_Library_add_exception_objects,vcl,\
     vcl/source/opengl/OpenGLContext \
     vcl/source/opengl/OpenGLHelper \
-    $(if $(filter SKIA,$(BUILD_TYPE)), \
-        vcl/skia/salbmp \
-        vcl/skia/zone \
-        vcl/skia/gdiimpl \
-    ) \
     $(if $(filter LINUX SOLARIS %BSD,$(OS)), \
 	vcl/unx/generic/window/sessioninhibitor \
     ) \
@@ -826,9 +821,6 @@ endif
 ifeq ($(OS),MACOSX)
 $(eval $(call gb_Library_add_objcxxobjects,vcl,\
     vcl/quartz/cgutils \
-    $(if $(filter SKIA,$(BUILD_TYPE)), \
-        vcl/skia/quartz/salbmp \
-    ) \
 ))
 $(eval $(call gb_Library_use_system_darwin_frameworks,vcl,\
     Cocoa \

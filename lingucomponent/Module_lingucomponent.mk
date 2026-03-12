@@ -18,7 +18,6 @@ endif
 
 ifneq ($(ENABLE_WASM_STRIP_HUNSPELL),TRUE)
 $(eval $(call gb_Module_add_targets,lingucomponent,\
-	Library_hyphen \
 	Library_lnth \
 	Library_spell \
 	StaticLibrary_ulingu \

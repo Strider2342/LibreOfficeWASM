@@ -28,11 +28,11 @@ $(eval $(call gb_Module_add_targets,canvas,\
         $(if $(or $(DISABLE_GUI),$(DISABLE_DYNLOADING)),,Executable_canvasdemo)) \
 ))
 
-ifeq ($(ENABLE_CAIRO_CANVAS),TRUE)
-$(eval $(call gb_Module_add_targets,canvas,\
-	Library_cairocanvas \
-))
-endif
+# ifeq ($(ENABLE_CAIRO_CANVAS),TRUE)
+# $(eval $(call gb_Module_add_targets,canvas,\
+# 	Library_cairocanvas \
+# ))
+# endif
 
 ifeq ($(ENABLE_OPENGL_CANVAS),TRUE)
 $(eval $(call gb_Module_add_targets,canvas,\

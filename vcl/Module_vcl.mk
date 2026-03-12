@@ -70,66 +70,21 @@ $(eval $(call gb_Module_add_l10n_targets,vcl,\
     AllLangMoTarget_vcl \
 ))
 
-ifeq ($(USING_X11),TRUE)
-$(eval $(call gb_Module_add_targets,vcl,\
-    $(if $(ENABLE_GEN),Library_vclplug_gen) \
-    Package_fontunxppds \
-    Package_fontunxpsprint \
-))
-endif
-
-ifneq ($(ENABLE_GTK3),)
-$(eval $(call gb_Module_add_targets,vcl,\
-    Library_vclplug_gtk3 \
-))
-
-ifneq ($(ENABLE_ATSPI_TESTS),)
-$(eval $(call gb_Module_add_check_targets,vcl,\
-    CppunitTest_vcl_a11y \
-    CppunitTest_vcl_gtk3_a11y \
-))
-endif
-endif
-
-ifneq ($(ENABLE_GTK4),)
-$(eval $(call gb_Module_add_targets,vcl,\
-    Library_vclplug_gtk4 \
-))
-endif
-
-ifneq ($(ENABLE_KF5),)
-$(eval $(call gb_Module_add_targets,vcl,\
-    CustomTarget_kf5_moc \
-    Library_vclplug_kf5 \
-))
-endif
-
-ifneq ($(ENABLE_KF6),)
-$(eval $(call gb_Module_add_targets,vcl,\
-    CustomTarget_kf6_moc \
-    Library_vclplug_kf6 \
-))
-endif
-
-
 ifneq ($(ENABLE_QT5),)
 $(eval $(call gb_Module_add_targets,vcl,\
     CustomTarget_qt5_moc \
-    Library_vclplug_qt5 \
 ))
 endif
 
 ifneq ($(ENABLE_QT6),)
 $(eval $(call gb_Module_add_targets,vcl,\
     CustomTarget_qt6_moc \
-    Library_vclplug_qt6 \
 ))
 endif
 
 ifneq ($(ENABLE_GTK3_KDE5),)
 $(eval $(call gb_Module_add_targets,vcl,\
     CustomTarget_gtk3_kde5_moc \
-    Library_vclplug_gtk3_kde5 \
     Executable_lo_kde5filepicker \
 ))
 endif

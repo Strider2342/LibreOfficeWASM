@@ -32,9 +32,11 @@
 #include <test/GraphicsRenderTests.hxx>
 
 #include <premac.h>
-#include <SkRegion.h>
+#if 0
 #include <SkSurface.h>
+#include <SkRegion.h>
 #include <SkTypeface.h>
+#endif
 #if defined __GNUC__ && !defined __clang__
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wattributes"

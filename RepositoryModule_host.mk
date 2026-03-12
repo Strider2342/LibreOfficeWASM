@@ -30,7 +30,6 @@ endif
 # WASM_CANVAS change
 ifneq ($(ENABLE_WASM_STRIP_CANVAS),TRUE)
 $(eval $(call gb_Module_add_moduledirs,libreoffice,\
-	canvas \
 	cppcanvas \
 ))
 endif
@@ -102,7 +101,6 @@ $(eval $(call gb_Module_add_moduledirs,libreoffice,\
 	jvmfwk \
 	$(call gb_Helper_optional,LIBRELOGO,librelogo) \
 	libreofficekit \
-	lingucomponent \
 	linguistic \
 	lotuswordpro \
 	$(call gb_Helper_optional,DESKTOP,l10ntools) \

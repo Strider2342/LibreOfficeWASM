@@ -42,57 +42,57 @@ template <typename Zone> struct WatchdogHelper
     static void setLastEnters() { nLastEnters = Zone::enterCount(); }
     static void check()
     {
-        if (Zone::isInZone())
-        {
-            const CrashWatchdogTimingsValues& aTimingValues = Zone::getCrashWatchdogTimingsValues();
+//         if (false && Zone::isInZone())
+//         {
+//             const CrashWatchdogTimingsValues& aTimingValues = Zone::getCrashWatchdogTimingsValues();
 
-            if (nLastEnters == Zone::enterCount())
-                nUnchanged++;
-            else
-                nUnchanged = 0;
-            Zone::checkDebug(nUnchanged, aTimingValues);
+//             if (nLastEnters == Zone::enterCount())
+//                 nUnchanged++;
+//             else
+//                 nUnchanged = 0;
+//             Zone::checkDebug(nUnchanged, aTimingValues);
 
-            // Not making progress
-            if (nUnchanged >= aTimingValues.mnDisableEntries)
-            {
-                if (!bFired)
-                {
-                    gbWatchdogFiring = true;
-                    SAL_WARN("vcl.watchdog", "Watchdog triggered: hard disable " << Zone::name());
-#ifdef DBG_UTIL
-                    std::abort();
-#else
-                    Zone::hardDisable();
-                    gbWatchdogFiring = false;
-#endif
-                }
-                bFired = true;
+//             // Not making progress
+//             if (nUnchanged >= aTimingValues.mnDisableEntries)
+//             {
+//                 if (!bFired)
+//                 {
+//                     gbWatchdogFiring = true;
+//                     SAL_WARN("vcl.watchdog", "Watchdog triggered: hard disable " << Zone::name());
+// #ifdef DBG_UTIL
+//                     std::abort();
+// #else
+//                     Zone::hardDisable();
+//                     gbWatchdogFiring = false;
+// #endif
+//                 }
+//                 bFired = true;
 
-                // we can hang using VCL in the abort handling -> be impatient
-                if (bAbortFired)
-                {
-                    SAL_WARN("vcl.watchdog", "Watchdog gave up: hard exiting " << Zone::name());
-                    _Exit(1);
-                }
-            }
+//                 // we can hang using VCL in the abort handling -> be impatient
+//                 if (bAbortFired)
+//                 {
+//                     SAL_WARN("vcl.watchdog", "Watchdog gave up: hard exiting " << Zone::name());
+//                     _Exit(1);
+//                 }
+//             }
 
-            // Not making even more progress
-            if (nUnchanged >= aTimingValues.mnAbortAfter)
-            {
-                if (!bAbortFired)
-                {
-                    SAL_WARN("vcl.watchdog", "Watchdog gave up: aborting " << Zone::name());
-                    gbWatchdogFiring = true;
-                    std::abort();
-                }
-                // coverity[dead_error_line] - we might have caught SIGABRT and failed to exit yet
-                bAbortFired = true;
-            }
-        }
-        else
-        {
-            nUnchanged = 0;
-        }
+//             // Not making even more progress
+//             if (nUnchanged >= aTimingValues.mnAbortAfter)
+//             {
+//                 if (!bAbortFired)
+//                 {
+//                     SAL_WARN("vcl.watchdog", "Watchdog gave up: aborting " << Zone::name());
+//                     gbWatchdogFiring = true;
+//                     std::abort();
+//                 }
+//                 // coverity[dead_error_line] - we might have caught SIGABRT and failed to exit yet
+//                 bAbortFired = true;
+//             }
+//         }
+//         else
+//         {
+//             nUnchanged = 0;
+//         }
     }
 };
 

@@ -11,6 +11,7 @@
 
 #include <emscripten.h>
 #include <emscripten/bind.h>
+#include <emscripten/val.h>
 
 #include <bridges/emscriptencxxabi/cxxabi.hxx>
 #include <com/sun/star/uno/Any.hxx>
@@ -231,20 +232,19 @@ Any constructAny(const css::uno::Type& rUnoType, const val& rObject)
         case TypeClass_INTERFACE:
         {
             emscripten::internal::EM_DESTRUCTORS destructors = nullptr;
-            emscripten::internal::EM_GENERIC_WIRE_TYPE result
-                = _emval_as(rObject.as_handle(), getTypeId(rUnoType), &destructors);
+            emscripten::val jsVal = emscripten::val::take_ownership(rObject.as_handle());
             emscripten::internal::DestructorsRunner dr(destructors);
-            return css::uno::Any(emscripten::internal::fromGenericWireType<void const*>(result),
-                                 rUnoType);
+            return css::uno::Any(
+                reinterpret_cast<void const*>(jsVal.as<uintptr_t>()),
+                type);
         }
         case TypeClass_ENUM:
         {
             emscripten::internal::EM_DESTRUCTORS destructors = nullptr;
-            emscripten::internal::EM_GENERIC_WIRE_TYPE result
-                = _emval_as(rObject.as_handle(), getTypeId(rUnoType), &destructors);
+            emscripten::val jsVal = emscripten::val::take_ownership(rObject.as_handle());
             emscripten::internal::DestructorsRunner dr(destructors);
             return css::uno::Any(
-                &o3tl::temporary(emscripten::internal::fromGenericWireType<sal_Int32>(result)),
+                &o3tl::temporary(jsVal.as<sal_Int32>()),
                 rUnoType);
         }
         default:
@@ -366,15 +366,13 @@ EMSCRIPTEN_BINDINGS(PrimaryBindings)
                     *static_cast<uno_Sequence**>(copy) = seq;
                     osl_atomic_increment(&seq->nRefCount);
                     emscripten::internal::WireTypePack argv(std::move(copy));
-                    return emscripten::val::take_ownership(
-                        _emval_take_value(getTypeId(self.getValueType()), argv));
+                    return emscripten::val::take_ownership(arg);
                 }
                 case css::uno::TypeClass_ENUM:
                 {
                     emscripten::internal::WireTypePack argv(
                         std::move(*static_cast<sal_Int32 const*>(self.getValue())));
-                    return emscripten::val::take_ownership(
-                        _emval_take_value(getTypeId(self.getValueType()), argv));
+                    return emscripten::val::take_ownership(arg);
                 }
                 case css::uno::TypeClass_STRUCT:
                 case css::uno::TypeClass_EXCEPTION:
@@ -385,8 +383,7 @@ EMSCRIPTEN_BINDINGS(PrimaryBindings)
                     auto const copy = std::malloc(td->aBase.nSize);
                     copyStruct(td, self.getValue(), copy);
                     emscripten::internal::WireTypePack argv(std::move(copy));
-                    return emscripten::val::take_ownership(
-                        _emval_take_value(getTypeId(self.getValueType()), argv));
+                    return emscripten::val::take_ownership(arg);
                 }
                 case css::uno::TypeClass_INTERFACE:
                 {
@@ -398,8 +395,7 @@ EMSCRIPTEN_BINDINGS(PrimaryBindings)
                         ifc->acquire();
                     }
                     emscripten::internal::WireTypePack argv(std::move(copy));
-                    return emscripten::val::take_ownership(
-                        _emval_take_value(getTypeId(self.getValueType()), argv));
+                    return emscripten::val::take_ownership(reinterpret_cast<EM_VAL>(argv));
                 }
                 default:
                     O3TL_UNREACHABLE;
