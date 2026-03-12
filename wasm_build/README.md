@@ -1,0 +1,71 @@
+source ./emsdk_env.sh
+
+cd ../libreoffice
+
+emconfigure ./configure \
+  --build=aarch64-pc-linux-gnu \
+  --host=wasm32-unknown-emscripten \
+  --with-build-platform=aarch64-pc-linux-gnu \
+  --enable-headless \
+  --with-vclplug=headless \
+  --disable-dbus \
+  --disable-cups \
+  --disable-gstreamer-1-0 \
+  --disable-avahi \
+  --disable-firebird \
+  --disable-firebird-sdbc \
+  --disable-postgresql-sdbc \
+  --disable-mysql-sdbc \
+  --disable-mariadb-sdbc \
+  --disable-odbc \
+  --disable-python \
+  --disable-gui \
+  --disable-skia \
+  --disable-opengl \
+  --disable-canvas \
+  --disable-cairo-canvas \
+  --without-system-cairo \
+  --disable-scripting-beanshell \
+  --disable-scripting-javascript \
+  --disable-scripting-python \
+  --disable-breakpad \
+  --disable-online-update \
+  --disable-report-builder \
+  --disable-extension-integration \
+  --disable-draw \
+  --disable-chart2 \
+  --disable-impress \
+  --disable-base \
+  --disable-database-connectivity \
+  --disable-math \
+  --without-help \
+  --without-java \
+  --disable-dconf \
+  --disable-gtk3 \
+  --disable-kf5 \
+  --disable-qt5 \
+  --disable-coinmp \
+  --disable-lpsolve \
+  --disable-cdr \
+  --disable-poppler \
+  --disable-xmlsec \
+  --disable-lingucomponent \
+  --without-system-hyphen \
+  --without-system-hunspell \
+  --without-myspell-dicts \
+  --without-system-dicts \
+  --disable-vba \
+  --disable-tests \
+  --disable-odk \
+  --disable-sdremote \
+  --without-x \
+  --without-system-x11 \
+  --disable-fontconfig \
+  --without-system-fontconfig \
+  --disable-galleries \
+  --disable-pdfimport \
+  --disable-doxygen \
+  --disable-extensions \
+  --disable-dictionaries
+
+emmake make
